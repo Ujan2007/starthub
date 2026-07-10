@@ -1,0 +1,1 @@
+{"root":["./src/App.tsx","./src/main.tsx","./src/vite-env.d.ts","./src/components/layout/Navbar.tsx","./src/components/reality-check/CommunityFeed.tsx","./src/components/reality-check/ParameterAccordion.tsx","./src/components/reality-check/PitchSection.tsx","./src/pages/RealityCheck.tsx"],"version":"5.9.3"}
