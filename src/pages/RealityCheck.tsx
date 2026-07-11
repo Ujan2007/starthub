@@ -23,7 +23,7 @@ function RealityCheck() {
           transition={{ duration: 0.7, delay: 0.1, ease: "easeOut" }}
           className="text-4xl sm:text-6xl font-semibold tracking-tight text-slate-900 leading-[1.1]"
         >
-          Pressure-test your startup before you build it.
+          Your decisions deserve more than just a "👍"
         </motion.h1>
 
         <motion.p
@@ -32,8 +32,8 @@ function RealityCheck() {
           transition={{ duration: 0.7, delay: 0.2, ease: "easeOut" }}
           className="mt-6 text-lg text-slate-500 max-w-2xl mx-auto leading-relaxed"
         >
-          Get structured feedback from fellow builders, uncover blind spots,
-          and iterate before investing months into development.
+          Get Data-driven community feedback to uncover blind spots
+          and iterate before investing months into developing your company
         </motion.p>
 
         <motion.div
@@ -67,6 +67,11 @@ function RealityCheck() {
           <motion.button
             whileHover={{ y: -2 }}
             whileTap={{ scale: 0.97 }}
+            onClick={() =>
+              document
+                .getElementById("community-feed")
+                ?.scrollIntoView({ behavior: "smooth" })
+            }
             className="w-full sm:w-auto flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white text-slate-700 font-medium px-6 py-3.5 hover:border-slate-300 hover:bg-slate-50 transition-colors"
           >
             <Users2 size={16} />

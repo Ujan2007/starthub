@@ -167,13 +167,13 @@ function ParameterAccordion() {
     transition={{ duration: 0.6 }}
     className="w-full"
   >
+    <br></br>
     <h2 className="text-2xl font-semibold text-slate-900">
       General Review Parameters
     </h2>
 
     <p className="text-slate-500 mt-1 mb-8">
-      Customize what reviewers will evaluate.
-      Reviewers can also leave a summarized comment if they wish.
+      Customize what reviewers will evaluate your idea based on.
     </p>
 
     <div className="space-y-5">

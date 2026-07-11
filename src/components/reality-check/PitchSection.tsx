@@ -59,6 +59,10 @@ function PitchSection({
 }: PitchSectionProps) {
   const [title, setTitle] = useState("");
   const [pitch, setPitch] = useState("");
+  const [problem, setProblem] = useState("");
+  const [solution, setSolution] = useState("");
+  const [targetAudience, setTargetAudience] = useState("");
+  const [currentStage, setCurrentStage] = useState("Idea Stage");
 
   const charsLeft = MAX_CHARS - pitch.length;
 
@@ -80,39 +84,101 @@ function PitchSection({
         </p>
 
         <div className="space-y-6">
-          <div>
-            <label className="block text-sm font-medium text-slate-700 mb-2">
-              Startup Title
-            </label>
-            <input
-              type="text"
-              value={title}
-              onChange={(e) => setTitle(e.target.value)}
-              placeholder="e.g. Reality Check"
-              className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-3 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-900/10 focus:border-slate-300 transition-all"
-            />
-          </div>
+
+    {/* Startup Title */}
+
+    <div>
+      <label className="block text-sm font-medium text-slate-700 mb-2">
+        Startup Title
+      </label>
+
+      <input
+        type="text"
+        value={title}
+        onChange={(e) => setTitle(e.target.value)}
+        placeholder="e.g. Videocalling for monkeys"
+        className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-3 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-900/10 focus:border-slate-300 transition-all"
+      />
+    </div>
+
+    {/* Problem Being Solved */}
+
+    <div>
+      <label className="block text-sm font-medium text-slate-700 mb-2">
+        Problem Being Solved
+      </label>
+
+      <textarea
+        value={problem}
+        onChange={(e) => setProblem(e.target.value)}
+        rows={3}
+        placeholder="e.g. monkeys can't see their long distance friends"
+        className="w-full resize-none rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-3 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-900/10 focus:border-slate-300 transition-all"
+      />
+    </div>
+
+    {/* Your Solution / Idea */}
+
+    <div>
+      <label className="block text-sm font-medium text-slate-700 mb-2">
+        Your Solution / Idea
+      </label>
+
+      <textarea
+        value={solution}
+        maxLength={MAX_CHARS}
+        onChange={(e) => setSolution(e.target.value)}
+        rows={6}
+        placeholder="Explain your solution and how it works..."
+        className="w-full resize-none rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-3 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-900/10 focus:border-slate-300 transition-all"
+      />
+
+      <div className="flex justify-end mt-2">
+        <span className="text-xs text-slate-400">
+          {MAX_CHARS - solution.length} characters left
+        </span>
+      </div>
+    </div>
+
+    {/* Target Audience */}
+
+    <div>
+      <label className="block text-sm font-medium text-slate-700 mb-2">
+        Target Audience
+      </label>
+
+      <input
+        type="text"
+        value={targetAudience}
+        onChange={(e) => setTargetAudience(e.target.value)}
+        placeholder="e.g. First-time founders, college students..."
+        className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-3 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-900/10 focus:border-slate-300 transition-all"
+      />
+    </div>
+
+    {/* Current Stage */}
+
+    <div>
+      <label className="block text-sm font-medium text-slate-700 mb-2">
+        Current Stage
+      </label>
+
+      <select
+        value={currentStage}
+        onChange={(e) => setCurrentStage(e.target.value)}
+        className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-3 text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/10 focus:border-slate-300 transition-all"
+      >
+        <option>Idea Stage</option>
+        <option>Validation Stage</option>
+        <option>Building</option>
+        <option>Scaling</option>
+      </select>
+    </div>
+
+  </div>
 
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-2">
-              Your Pitch
-            </label>
-            <textarea
-              value={pitch}
-              maxLength={MAX_CHARS}
-              onChange={(e) => setPitch(e.target.value)}
-              placeholder="Describe your startup idea..."
-              rows={6}
-              className="w-full resize-none rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-3 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-900/10 focus:border-slate-300 transition-all"
-            />
-            <div className="flex justify-end mt-2">
-              <span className="text-xs text-slate-400">
-                {charsLeft} characters left
-              </span>
-            </div>
-          </div>
-
-          <div>
+            <br></br>
             <label className="block text-sm font-medium text-slate-700 mb-3">
               Choose feedback mode
             </label>
@@ -160,7 +226,7 @@ function PitchSection({
               })}
             </motion.div>
           </div>
-
+          <br></br>
           <motion.button
             whileHover={{ y: -1 }}
             whileTap={{ scale: 0.97 }}
@@ -170,8 +236,7 @@ function PitchSection({
             <Send size={16} />
           </motion.button>
         </div>
-      </div>
-    </motion.div>
+      </motion.div>
   );
 }
 

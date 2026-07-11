@@ -2,7 +2,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 
-const NAV_LINKS = ["AI Diagnostic", "Reality Check", "About"];
+const NAV_LINKS = ["Dashboard","AI Validation", "Reality Check", "About"];
 
 function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);

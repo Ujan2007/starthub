@@ -1,11 +1,18 @@
 import Navbar from "./components/layout/Navbar";
 import RealityCheck from "./pages/RealityCheck";
+import ReviewIdea from "./pages/ReviewIdea";
+
+import { Routes, Route } from "react-router-dom";
 
 function App() {
   return (
     <div className="min-h-screen bg-[#fafafa]">
       <Navbar />
-      <RealityCheck />
+
+      <Routes>
+        <Route path="/" element={<RealityCheck />} />
+        <Route path="/review/:id" element={<ReviewIdea />} />
+      </Routes>
     </div>
   );
 }
