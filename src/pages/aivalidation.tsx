@@ -16,9 +16,9 @@ import {
   X
 } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
-import DashboardBackground from "./components/DashboardBackground";
-import { Idea } from "./types";
-import { INITIAL_IDEAS, analyzeStartupIdea } from "./utils/analyzer";
+import DashboardBackground from "../components/DashboardBackground";
+import { Idea } from "../types";
+import { INITIAL_IDEAS, analyzeStartupIdea } from "../utils/analyzer";
 
 export default function App() {
   // Load ideas from localStorage if exists, else use INITIAL_IDEAS
@@ -159,56 +159,9 @@ Generated securely via ValidateAI.
       {/* Pristine Modern Background Grid and Accents */}
       <DashboardBackground />
 
-      {/* Floating Header Bar */}
-      <div className="w-full max-w-[1450px] mx-auto px-4 mt-5 sticky top-5 z-40">
-        <header className="w-full bg-white/80 backdrop-blur-md border border-slate-200/60 rounded-2xl shadow-[0_8px_30px_rgba(0,0,0,0.02)] px-6 h-15 flex items-center justify-between">
-          {/* Left: Brand Logo */}
-          <div 
-            onClick={() => {
-              if (ideas.length > 0) setSelectedIdeaId(ideas[0].id);
-              window.scrollTo({ top: 0, behavior: "smooth" });
-            }}
-            className="flex items-center gap-3 group cursor-pointer"
-            id="brand-logo"
-          >
-            <div className="w-8 h-8 rounded-xl bg-slate-900 flex items-center justify-center font-display font-black text-white text-sm shadow-sm transition-transform duration-300 group-hover:scale-105">
-              V
-            </div>
-            <span className="text-lg font-display font-bold tracking-tight text-slate-900">
-              ValidateAI
-            </span>
-          </div>
-
-          {/* Center: Navigation Links */}
-          <nav className="hidden md:flex items-center gap-8">
-            <span className="text-xs font-semibold text-slate-900 cursor-default">
-              Home
-            </span>
-            <span className="text-xs font-semibold text-slate-400 hover:text-slate-600 transition-colors cursor-default">
-              About us
-            </span>
-            <span className="text-xs font-semibold text-slate-400 hover:text-slate-600 transition-colors cursor-default">
-              upcoming features
-            </span>
-            <span className="text-xs font-semibold text-slate-400 hover:text-slate-600 transition-colors cursor-default">
-              Contact
-            </span>
-          </nav>
-
-          {/* Right: Action Button */}
-          <div className="flex items-center gap-3">
-            <button 
-              onClick={() => {
-                setToastMessage("Secure authentication module initialized.");
-              }}
-              className="bg-slate-900 hover:bg-slate-800 active:scale-95 text-white font-semibold text-xs px-5 py-2.5 rounded-full shadow-sm transition-all cursor-pointer"
-              id="sign-in-btn"
-            >
-              Sign In
-            </button>
-          </div>
-        </header>
-      </div>
+      <br></br>
+      <br></br>
+      <br></br>
 
       {/* Main Layout Stage */}
       <main className="flex-1 w-full max-w-[1450px] mx-auto px-6 py-8 flex flex-col gap-8 relative">
