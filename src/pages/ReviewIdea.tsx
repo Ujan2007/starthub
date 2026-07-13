@@ -1,16 +1,43 @@
 import { useNavigate, useParams } from "react-router-dom";
 import { reviewIdeas } from "../data/reviewIdeas";
 import { ArrowLeft } from "lucide-react";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import { motion } from "framer-motion";
 
 function ReviewIdea() {
   const { id } = useParams();
   const navigate = useNavigate();
 
+  const [answers, setAnswers] = useState<Record<number, string>>({});
+  const [reviewStarted, setReviewStarted] = useState(false);
+  const [currentQuestion, setCurrentQuestion] = useState(0);
+
+  const reviewQuestions = [
+    {
+      title: "Would you personally use this product?",
+      type: "yesno",
+    },
+    {
+      title: "Have you personally experienced this problem?",
+      type: "yesno",
+    },
+    {
+      title: "What would you recommend the founder?",
+      type: "select",
+    },
+    {
+      title: "Does this startup need more validation before building?",
+      type: "yesno",
+    },
+    {
+      title: "Would you invest at this stage?",
+      type: "yesno",
+    },
+  ];
+
   const idea = reviewIdeas.find(
     (idea) => idea.id === Number(id)
   );
-
   useEffect(() => {
   window.scrollTo({
     top: 0,
@@ -28,207 +55,506 @@ function ReviewIdea() {
 
 
   return (
-    <div className="max-w-5xl mx-auto px-6 pt-28 pb-12 space-y-8">
+    <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.5 }}
+        className="relative max-w-6xl mx-auto px-6 pt-28 pb-20"
+      >
+
+        {/* Ambient Background */}
+
+        <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+
+          <div className="absolute left-[-10rem] top-0 h-[30rem] w-[30rem] rounded-full bg-indigo-500/8 blur-[150px]" />
+
+          <div className="absolute right-[-8rem] top-40 h-[24rem] w-[24rem] rounded-full bg-white/[0.03] blur-[120px]" />
+
+        </div>
+
+        {/* Back */}
+
         <button
-        onClick={() => navigate("/")}
-        className="flex items-center gap-2 text-slate-600 hover:text-slate-900 transition-colors font-medium"
+          onClick={() => navigate("/")}
+          className="secondary-button mb-10 flex items-center gap-2 px-5 py-3"
         >
-        <ArrowLeft size={18} />
-        Back to Community
+          <ArrowLeft size={17} />
+          Back to Community
         </button>
 
-      {/* Card 1 - Overview */}
+        {/* Hero */}
 
-      <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
+        <section className="surface rounded-[34px] p-10">
 
-        <h1 className="text-3xl font-bold text-slate-900">
-          {idea.title}
-        </h1>
+          <div className="flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between">
 
-        <p className="mt-2 text-slate-500">
-          {idea.tagline}
-        </p>
+            <div className="flex-1">
 
-        <div className="mt-6">
-          <span className="rounded-full bg-violet-100 text-violet-700 px-4 py-2 text-sm font-medium">
-            {idea.reviewMode}
-          </span>
-        </div>
+              <div className="eyebrow">
 
-      </div>
+                REVIEW REQUEST
 
-      {/* Card 2 - Founder's Idea */}
+              </div>
 
-      <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
+              <h1 className="mt-4 text-5xl font-extrabold tracking-tight">
 
-        <h2 className="text-2xl font-semibold mb-8">
-          The Founder's Idea
-        </h2>
+                {idea.title}
 
-        <div className="space-y-8">
+              </h1>
 
-          <div>
-            <h3 className="font-semibold text-slate-900">
-              Problem
-            </h3>
+              <p className="mt-5 max-w-2xl text-[17px] leading-8 text-zinc-500">
 
-            <p className="mt-2 text-slate-600 leading-7">
-              {idea.problem}
-            </p>
-          </div>
+                {idea.tagline}
 
-          <div>
-            <h3 className="font-semibold text-slate-900">
-              Solution
-            </h3>
-
-            <p className="mt-2 text-slate-600 leading-7">
-              {idea.solution}
-            </p>
-          </div>
-
-          <div>
-            <h3 className="font-semibold text-slate-900">
-              Target Audience
-            </h3>
-
-            <p className="mt-2 text-slate-600 leading-7">
-              {idea.targetAudience}
-            </p>
-          </div>
-
-          <div>
-            <h3 className="font-semibold text-slate-900">
-              Current Stage
-            </h3>
-
-            <p className="mt-2 text-slate-600 leading-7">
-              {idea.currentStage}
-            </p>
-          </div>
-
-        </div>
-
-      </div>
-
-      {/* Card 3 - Questions from Founder */}
-
-      <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
-
-        <h2 className="text-2xl font-semibold">
-          Questions from the Founder
-        </h2>
-
-        <p className="mt-2 text-slate-500">
-          The founder specifically wants your feedback on the following:
-        </p>
-
-        <div className="mt-8 space-y-6">
-
-          {idea.founderQuestions.map((question, index) => (
-
-            <div key={index}>
-
-              <label className="block font-medium text-slate-900 mb-2">
-                {question}
-              </label>
-
-              <textarea
-                rows={4}
-                className="w-full rounded-xl border border-slate-200 p-4 focus:outline-none focus:ring-2 focus:ring-violet-500"
-                placeholder="Write your thoughts..."
-              />
+              </p>
 
             </div>
 
-          ))}
+            <div>
 
-        </div>
+              <span className="badge-modern">
 
-      </div>
+                {idea.reviewMode}
 
-      {/* Card 4 - Reality Check Questions */}
+              </span>
 
-      <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
-
-        <h2 className="text-2xl font-semibold">
-          Reality Check Questions
-        </h2>
-
-        <p className="mt-2 text-slate-500">
-          These questions help us generate valuable insights for the founder.
-        </p>
-
-        <div className="mt-8 space-y-8">
-
-          <div>
-            <h3 className="font-medium mb-3">
-              Would you personally use this product?
-            </h3>
-
-            <div className="flex gap-6">
-              <label><input type="radio" name="use" /> Yes</label>
-              <label><input type="radio" name="use" /> No</label>
             </div>
+
           </div>
 
-          <div>
-            <h3 className="font-medium mb-3">
-              Have you personally experienced this problem?
-            </h3>
+        </section>
 
-            <div className="flex gap-6">
-              <label><input type="radio" name="problem" /> Yes</label>
-              <label><input type="radio" name="problem" /> No</label>
+        {/* Founder's Pitch */}
+
+        <section className="surface mt-8 rounded-[34px] p-10">
+
+          <div className="mb-10">
+
+            <div className="eyebrow">
+
+              FOUNDER'S PITCH
+
             </div>
+
+            <h2 className="mt-3 text-3xl font-bold">
+
+              Understand the idea first.
+
+            </h2>
+
+            <p className="mt-3 text-zinc-500">
+
+              Read everything carefully before giving your feedback.
+
+            </p>
+
           </div>
 
-          <div>
-            <h3 className="font-medium mb-3">
-              What would you recommend the founder?
-            </h3>
+          <div className="space-y-10">
 
-            <select className="w-full rounded-xl border border-slate-200 p-3">
+            <div>
+
+              <h3 className="text-lg font-semibold">
+
+                Problem
+
+              </h3>
+
+              <p className="mt-4 leading-8 text-zinc-400">
+
+                {idea.problem}
+
+              </p>
+
+            </div>
+
+            <div className="section-divider"/>
+
+            <div>
+
+              <h3 className="text-lg font-semibold">
+
+                Solution
+
+              </h3>
+
+              <p className="mt-4 leading-8 text-zinc-400">
+
+                {idea.solution}
+
+              </p>
+
+            </div>
+
+            <div className="section-divider"/>
+
+            <div>
+
+              <h3 className="text-lg font-semibold">
+
+                Target Audience
+
+              </h3>
+
+              <p className="mt-4 leading-8 text-zinc-400">
+
+                {idea.targetAudience}
+
+              </p>
+
+            </div>
+
+            <div className="section-divider"/>
+
+            <div>
+
+              <h3 className="text-lg font-semibold">
+
+                Current Stage
+
+              </h3>
+
+              <div className="mt-4">
+
+                <span className="badge-modern">
+
+                  {idea.currentStage}
+
+                </span>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </section>
+
+              {!reviewStarted ? (
+
+                  <section className="surface mt-8 rounded-[34px] p-10">
+
+                  <div className="eyebrow">
+
+                  STEP 1
+
+                  </div>
+
+                  <h2 className="mt-3 text-3xl font-bold">
+
+                  Founder's questions
+
+                  </h2>
+
+                  <p className="mt-3 text-zinc-500">
+
+                  Before answering the Reality Check questions,
+                  understand exactly what the founder is asking.
+
+                  </p>
+
+                  <div className="mt-10 space-y-8">
+
+                  {idea.founderQuestions.map((question,index)=>(
+
+                  <div
+                  key={index}
+                  className="surface rounded-[24px] p-6"
+                  >
+
+                  <div className="font-semibold">
+
+                  {question}
+
+                  </div>
+
+                  <textarea
+
+                  rows={5}
+
+                  placeholder="Share your thoughts..."
+
+                  className="input-modern mt-5 w-full resize-none px-5 py-4"
+
+                  ></textarea>
+
+                  </div>
+
+                  ))}
+
+                  </div>
+
+                  <div className="mt-10 flex justify-end">
+
+                  <motion.button
+
+                  whileHover={{y:-2}}
+
+                  whileTap={{scale:.98}}
+
+                  onClick={()=>setReviewStarted(true)}
+
+                  className="primary-button px-8 py-4"
+
+                  >
+
+                  Continue →
+
+                  </motion.button>
+
+                  </div>
+
+                  </section>
+
+                  ) : (
+
+                  <section className="surface mt-8 rounded-[34px] p-10">
+
+                  <div className="mb-8">
+
+                  <div className="eyebrow">
+
+                  STEP 2
+
+                  </div>
+
+                  <h2 className="mt-3 text-3xl font-bold">
+
+                  Reality Check Review
+
+                  </h2>
+
+                  <p className="mt-3 text-zinc-500">
+
+                  Question {currentQuestion+1} of {reviewQuestions.length}
+                  <div className="mt-2 text-sm text-zinc-600">
+
+                    Take your time. Thoughtful feedback is more valuable than quick feedback.
+
+                  </div>
+
+                  </p>
+
+                  <div className="mt-6 flex items-center gap-3">
+
+                    {reviewQuestions.map((_, index) => (
+
+                      <div
+                        key={index}
+                        className={`
+
+                          h-2
+
+                          flex-1
+
+                          rounded-full
+
+                          transition-all
+
+                          duration-500
+
+                          ${
+                            index < currentQuestion + 1
+                              ? "bg-white"
+                              : "bg-white/10"
+                          }
+
+                        `}
+                      />
+
+                    ))}
+
+                  </div>
+
+                  </div>
+
+                  <div className="min-h-[240px]">
+
+                  <h3 className="text-2xl font-semibold">
+
+                  {reviewQuestions[currentQuestion].title}
+
+                  </h3>
+                  {reviewQuestions[currentQuestion].type === "yesno" ? (
+
+            <div className="mt-8 grid grid-cols-2 gap-5">
+
+              {["Yes", "No"].map((option) => (
+
+                <motion.button
+                  key={option}
+                  whileHover={{ y: -3 }}
+                  whileTap={{ scale: .98 }}
+                  className="surface surface-hover rounded-[26px] p-10 text-center transition-all"
+                >
+                  <div className="text-2xl font-bold">
+
+                    {option}
+
+                  </div>
+
+                </motion.button>
+
+              ))}
+
+            </div>
+
+          ) : (
+
+            <select className="input-modern surface mt-8 w-full px-5 py-4" >
+
               <option>Continue Building</option>
+
               <option>Validate More Before Building</option>
+
               <option>Pivot the Idea</option>
+
               <option>Stop Pursuing the Idea</option>
+
             </select>
+
+          )}
+
           </div>
 
-          <div>
-            <h3 className="font-medium mb-3">
-              Do you think the founder needs to improve the idea and validate more?
-            </h3>
+          <div className="mt-12 flex items-center justify-between">
 
-            <div className="flex gap-6">
-              <label><input type="radio" name="validate" /> Yes</label>
-              <label><input type="radio" name="validate" /> No</label>
+            <button
+
+              disabled={currentQuestion===0}
+
+              onClick={()=>
+                setCurrentQuestion(prev=>prev-1)
+              }
+
+              className={`
+
+                secondary-button
+
+                px-6
+
+                py-3
+
+                ${currentQuestion===0 ? "opacity-40 cursor-not-allowed" : ""}
+
+              `}
+
+            >
+
+              ← Previous
+
+            </button>
+
+            {currentQuestion===reviewQuestions.length-1 ? (
+
+              <motion.button
+
+                whileHover={{ y:-2 }}
+
+                whileTap={{ scale:.98 }}
+
+                className="primary-button px-8 py-3"
+
+                onClick={()=>{
+                  alert("Review submitted!");
+                }}
+
+                >
+
+                Submit Review
+
+                </motion.button>
+
+            ) : (
+
+              <motion.button
+
+                whileHover={{ y:-2 }}
+
+                whileTap={{ scale:.98 }}
+
+                onClick={()=>
+                  setCurrentQuestion(prev=>prev+1)
+                }
+
+                className="primary-button px-8 py-3"
+
+              >
+
+                Continue →
+
+              </motion.button>
+
+            )}
+
+          </div>
+
+          </section>
+
+          )}
+
+          {/* Submit */}
+
+          <section className="surface mt-8 rounded-[34px] p-10">
+
+            <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
+
+              <div>
+
+                <div className="eyebrow">
+
+                  FINISH REVIEW
+
+                </div>
+
+                <h2 className="mt-3 text-3xl font-bold">
+
+                  Your feedback can genuinely change this startup.
+
+                </h2>
+
+                <p className="mt-4 max-w-xl leading-7 text-zinc-500">
+
+                  Reviews are anonymous. The founder only sees your feedback,
+                  not your identity. Be brutally honest but constructive.
+
+                </p>
+
+              </div>
+
+              <div className="flex flex-col items-stretch gap-4 lg:w-[320px]">
+
+                <motion.button
+                    whileHover={{
+                        y:-2
+                      }}
+                    whileTap={{
+                        scale:.98
+                      }}
+
+                      className="primary-button w-full py-4 text-base"
+
+                    >
+
+                      Submit Reality Check
+
+                </motion.button>
+
+                <p className="text-center text-sm text-zinc-600">
+
+                  Takes less than 2 minutes.
+
+                </p>
+
+              </div>
+
             </div>
-          </div>
 
-          <div>
-            <h3 className="font-medium mb-3">
-              If you were an early-stage investor, would you invest based on this pitch?
-            </h3>
+          </section>
 
-            <div className="flex gap-6">
-              <label><input type="radio" name="invest" /> Yes</label>
-              <label><input type="radio" name="invest" /> No</label>
-            </div>
-          </div>
-          
+      </motion.div>
+      );
 
-        </div>
-
-      </div>
-
-      <button className="w-full rounded-xl bg-slate-900 py-4 text-white font-semibold hover:bg-slate-800 transition">
-        Submit Reality Check
-      </button>
-
-    </div>
-  );
 }
 
 export default ReviewIdea;
