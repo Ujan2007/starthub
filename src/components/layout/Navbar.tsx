@@ -5,9 +5,10 @@ import { NavLink } from "react-router-dom";
 
 const NAV_LINKS = [
   { name: "Dashboard", path: "/" },
-  { name: "AI Validation", path: "/ai-validation" },
+  { name: "StartX Intel", path:"/report"},
   { name: "Reality Check", path: "/" },
   { name: "About", path: "/about" },
+  
 ];
 
 function Navbar() {
