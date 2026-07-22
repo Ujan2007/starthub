@@ -2,7 +2,6 @@ import Navbar from "./components/layout/Navbar";
 import RealityCheck from "./pages/RealityCheck";
 import ReviewIdea from "./pages/ReviewIdea";
 import AIReport from "./pages/AIReport";
-
 import { Routes, Route } from "react-router-dom";
 
 function App() {

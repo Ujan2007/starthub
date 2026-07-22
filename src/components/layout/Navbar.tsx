@@ -30,7 +30,7 @@ function Navbar() {
           </div>
 
           <span className="font-semibold text-zinc-50 tracking-tight">
-            Reality Check
+            StartX
           </span>
         </NavLink>
 
