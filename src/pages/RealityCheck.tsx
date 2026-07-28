@@ -8,7 +8,9 @@ import DevilsadvocateAccordian from "../components/reality-check/DevilsadvocateA
 
 function RealityCheck() {
   const [selectedMode, setSelectedMode] =
-  useState<"general" | "stress-test">("general");
+    useState<"general" | "stress-test">("general");
+  const [refreshKey, setRefreshKey] = useState(0);
+
   return (
     <main className="pt-32 sm:pt-40">
 <motion.section
@@ -188,6 +190,7 @@ function RealityCheck() {
       <PitchSection
         selectedMode={selectedMode}
         setSelectedMode={setSelectedMode}
+        onSubmitted={() => setRefreshKey((prev) => prev + 1)}
       />
 
     </motion.div>
@@ -215,7 +218,7 @@ function RealityCheck() {
   </div>
 
 </div>
-    <CommunityFeed />
+    <CommunityFeed refreshKey={refreshKey} />
     </main>
   );
 }

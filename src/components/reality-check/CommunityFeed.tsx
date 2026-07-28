@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import {
   ArrowRight,
@@ -6,7 +6,8 @@ import {
 } from "lucide-react";
 
 import IdeaCard from "./IdeaCard";
-import { reviewIdeas } from "../../data/reviewIdeas";
+import { getIdeas } from "../../lib/supabase";
+import type { ReviewIdea } from "../../data/reviewIdeas";
 
 const container = {
   hidden: {
@@ -20,8 +21,47 @@ const container = {
   },
 };
 
-function CommunityFeed() {
+interface CommunityFeedProps {
+  refreshKey?: number;
+}
+
+function CommunityFeed({ refreshKey = 0 }: CommunityFeedProps) {
+  const [ideas, setIdeas] = useState<ReviewIdea[]>([]);
   const [visibleIdeas, setVisibleIdeas] = useState(4);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    let isMounted = true;
+
+    const loadIdeas = async () => {
+      setIsLoading(true);
+      setError(null);
+
+      try {
+        const nextIdeas = await getIdeas();
+        if (isMounted) {
+          setIdeas(nextIdeas);
+          setVisibleIdeas(4);
+        }
+      } catch (err) {
+        console.error("Unable to load ideas", err);
+        if (isMounted) {
+          setError("We couldn’t load the latest submissions right now.");
+        }
+      } finally {
+        if (isMounted) {
+          setIsLoading(false);
+        }
+      }
+    };
+
+    loadIdeas();
+
+    return () => {
+      isMounted = false;
+    };
+  }, [refreshKey]);
 
   return (
     <motion.section
@@ -70,7 +110,7 @@ function CommunityFeed() {
               <div>
 
                 <div className="text-2xl font-bold tabular-nums">
-                  {reviewIdeas.length}
+                  {ideas.length}
                 </div>
 
                 <div className="text-sm text-zinc-500">
@@ -96,17 +136,28 @@ function CommunityFeed() {
         viewport={{ once: true }}
         className="space-y-5"
       >
-        {reviewIdeas
-          .slice(0, visibleIdeas)
-          .map((idea) => (
-            <IdeaCard
-              key={idea.id}
-              idea={idea}
-            />
-          ))}
+        {isLoading ? (
+          <div className="rounded-[24px] border border-white/10 bg-white/[0.03] px-6 py-10 text-center text-sm text-zinc-400">
+            Loading ideas from Supabase...
+          </div>
+        ) : error ? (
+          <div className="rounded-[24px] border border-amber-400/20 bg-amber-500/10 px-6 py-10 text-center text-sm text-amber-200">
+            {error}
+          </div>
+        ) : ideas.length === 0 ? (
+          <div className="rounded-[24px] border border-dashed border-white/10 bg-white/[0.02] px-6 py-10 text-center text-sm text-zinc-400">
+            No ideas have been submitted yet. Be the first to share one.
+          </div>
+        ) : (
+          ideas
+            .slice(0, visibleIdeas)
+            .map((idea) => (
+              <IdeaCard key={idea.id} idea={idea} />
+            ))
+        )}
       </motion.div>
 
-      {visibleIdeas < reviewIdeas.length && (
+      {!isLoading && !error && visibleIdeas < ideas.length && (
 
         <div className="mt-10 flex justify-center">
 

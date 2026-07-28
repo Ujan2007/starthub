@@ -1,7 +1,7 @@
 
 
 export interface ReviewIdea {
-  id: number;
+  id: string;
   title: string;
   tagline: string;
   reviewMode: string;
@@ -12,11 +12,13 @@ export interface ReviewIdea {
   currentStage: string;
 
   founderQuestions: string[];
+  userId?: string | null;
+  memberId?: number | null;
 }
 
 export const reviewIdeas: ReviewIdea[] = [
   {
-    id: 1,
+    id: "1",
     title: "AI Co-founder for Solopreneurs",
     tagline: "Helping founders validate startup ideas faster.",
     reviewMode: "Devil's Advocate",
@@ -41,7 +43,7 @@ export const reviewIdeas: ReviewIdea[] = [
   },
 
   {
-    id: 2,
+    id: "2",
     title: "College Notes Marketplace",
     tagline: "Buy and sell verified student notes.",
     reviewMode: "General Review",
@@ -66,7 +68,7 @@ export const reviewIdeas: ReviewIdea[] = [
   },
 
   {
-    id: 3,
+    id: "3",
     title: "Fitness Accountability App",
     tagline: "Lose money when you skip the gym.",
     reviewMode: "General Review",

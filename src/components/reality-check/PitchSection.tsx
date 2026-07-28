@@ -8,6 +8,7 @@ import {
   Layers,
   Send,
 } from "lucide-react";
+import { createIdea, getCurrentUser } from "../../lib/supabase";
 
 const MAX_CHARS = 600;
 
@@ -51,28 +52,98 @@ interface PitchSectionProps {
   setSelectedMode: React.Dispatch<
     React.SetStateAction<"general" | "stress-test">
   >;
+  onSubmitted?: () => void;
 }
 
-function PitchSection({ selectedMode, setSelectedMode }: PitchSectionProps) {
+function PitchSection({
+  selectedMode,
+  setSelectedMode,
+  onSubmitted,
+}: PitchSectionProps) {
   const [title, setTitle] = useState("");
-  const [pitch, setPitch] = useState("");
   const [problem, setProblem] = useState("");
   const [solution, setSolution] = useState("");
   const [targetAudience, setTargetAudience] = useState("");
   const [currentStage, setCurrentStage] = useState("Idea Stage");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [statusMessage, setStatusMessage] = useState<string | null>(null);
 
-  const charsLeft = MAX_CHARS - pitch.length;
+  const fieldClass =
+    "input-modern w-full px-5 py-4 text-[15px] placeholder:text-zinc-600 font-medium transition-all duration-300 focus:translate-y-[-1px]";
 
-const fieldClass =
-  "input-modern w-full px-5 py-4 text-[15px] placeholder:text-zinc-600 font-medium transition-all duration-300 focus:translate-y-[-1px]";
+  const resetForm = () => {
+    setTitle("");
+    setProblem("");
+    setSolution("");
+    setTargetAudience("");
+    setCurrentStage("Idea Stage");
+  };
+
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+
+    // Check auth first — if the user is logged out, open the login modal
+    // immediately without requiring all form fields to be filled.
+    const currentUser = await getCurrentUser();
+
+    if (!currentUser) {
+      window.dispatchEvent(
+        new CustomEvent("open-auth-modal", { detail: { mode: "signup" } })
+      );
+      setStatusMessage("Please sign up or log in to submit your idea.");
+      return;
+    }
+
+    if (!title.trim() || !problem.trim() || !solution.trim() || !targetAudience.trim()) {
+      setStatusMessage("Please complete the title, problem, solution, and audience fields.");
+      return;
+    }
+
+    setIsSubmitting(true);
+    setStatusMessage(null);
+
+    try {
+      const reviewMode =
+        selectedMode === "stress-test" ? "Devil's Advocate" : "General Review";
+
+      const founderQuestions =
+        selectedMode === "stress-test"
+          ? ["What is the biggest weakness in this idea?"]
+          : [
+              "What do you like most about this idea?",
+              "What is the next most important thing you think the founder should do?",
+            ];
+
+      await createIdea({
+        title,
+        problem,
+        solution,
+        targetAudience,
+        currentStage,
+        reviewMode,
+        founderQuestions,
+      });
+
+      setStatusMessage("Your idea has been submitted and is now live for reviews.");
+      resetForm();
+      onSubmitted?.();
+    } catch (error) {
+      console.error("Failed to create idea", error);
+      setStatusMessage("We couldn't save your submission. Please try again in a moment.");
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
   return (
-    <motion.div
+    <motion.form
       id="submit-idea"
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.6, ease: "easeOut" }}
       className="w-full"
+      onSubmit={handleSubmit}
     >
         <div className="surface rounded-[30px] p-10 sm:p-12">        
         <div className="mb-12">
@@ -247,17 +318,31 @@ const fieldClass =
           </motion.div>
         </div>
 
+        {statusMessage && (
+          <div
+            className={`mt-8 rounded-2xl border px-4 py-3 text-sm ${
+              statusMessage.includes("success") || statusMessage.includes("live")
+                ? "border-emerald-400/20 bg-emerald-500/10 text-emerald-200"
+                : "border-amber-400/20 bg-amber-500/10 text-amber-200"
+            }`}
+          >
+            {statusMessage}
+          </div>
+        )}
+
         <motion.button
           whileHover={{ y: -2, scale: 1.01 }}
           whileTap={{ scale: 0.97 }}
           transition={{ type: "spring", stiffness: 350, damping: 18 }}
-          className="primary-button mt-12 flex w-full items-center justify-center gap-3 py-4 text-base"
+          type="submit"
+          disabled={isSubmitting}
+          className="primary-button mt-8 flex w-full items-center justify-center gap-3 py-4 text-base disabled:cursor-not-allowed disabled:opacity-70"
         >
-          Submit for Review
+          {isSubmitting ? "Submitting..." : "Submit for Review"}
           <Send size={16} />
         </motion.button>
       </div>
-    </motion.div>
+    </motion.form>
   );
 }
 

@@ -7,7 +7,7 @@ import {
 } from "lucide-react";
 
 interface Idea {
-  id: number;
+  id: string;
   title: string;
   tagline: string;
   reviewMode: string;
